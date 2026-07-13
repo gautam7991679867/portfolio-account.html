@@ -856,50 +856,159 @@
       'TensorFlow.js.',
       'Python & DSA.',
     ];
-    let phraseIndex = 0, charIndex = 0, deleting = false;
-    const el = document.getElementById('typewriter');
 
-    function type() {
-      const current = phrases[phraseIndex];
-      if (!deleting) {
-        el.textContent = current.slice(0, ++charIndex);
-        if (charIndex === current.length) {
-          deleting = true;
-          setTimeout(type, 1800);
-          return;
-        }
-        setTimeout(type, 70);
-      } else {
-        el.textContent = current.slice(0, --charIndex);
-        if (charIndex === 0) {
-          deleting = false;
-          phraseIndex = (phraseIndex + 1) % phrases.length;
-          setTimeout(type, 300);
-          return;
-        }
-        setTimeout(type, 38);
+    function contextualizeError(context, error) {
+      if (error instanceof Error) {
+        return new Error(`${context}: ${error.message}`, { cause: error });
+      }
+      return new Error(`${context}: ${String(error)}`);
+    }
+
+    function runWithErrorContext(context, callback) {
+      try {
+        return callback();
+      } catch (error) {
+        throw contextualizeError(context, error);
       }
     }
-    type();
 
-    const faders = document.querySelectorAll('.fade-up');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    faders.forEach(f => observer.observe(f));
+    function getRequiredElement(id) {
+      const element = document.getElementById(id);
+      if (!element) {
+        throw new Error(`Required element "#${id}" was not found.`);
+      }
+      return element;
+    }
 
-    const bars = document.querySelectorAll('.skill-bar');
-    const barObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.style.width = e.target.dataset.width + '%';
-          barObserver.unobserve(e.target);
+    function getRequiredElements(selector) {
+      const elements = Array.from(document.querySelectorAll(selector));
+      if (elements.length === 0) {
+        throw new Error(`Required elements matching "${selector}" were not found.`);
+      }
+      return elements;
+    }
+
+    function createObserver(callback, options) {
+      if (typeof IntersectionObserver !== 'function') {
+        throw new Error('IntersectionObserver is not supported by this browser.');
+      }
+      return new IntersectionObserver(callback, options);
+    }
+
+    function initializeTypewriter() {
+      const element = getRequiredElement('typewriter');
+      let phraseIndex = 0;
+      let charIndex = 0;
+      let deleting = false;
+
+      function scheduleType(delay) {
+        window.setTimeout(
+          () => runWithErrorContext('Typewriter animation failed', type),
+          delay
+        );
+      }
+
+      function type() {
+        const current = phrases[phraseIndex];
+        if (typeof current !== 'string') {
+          throw new Error(`Typewriter phrase at index ${phraseIndex} is invalid.`);
+        }
+
+        if (!deleting) {
+          element.textContent = current.slice(0, ++charIndex);
+          if (charIndex === current.length) {
+            deleting = true;
+            scheduleType(1800);
+            return;
+          }
+          scheduleType(70);
+        } else {
+          element.textContent = current.slice(0, --charIndex);
+          if (charIndex === 0) {
+            deleting = false;
+            phraseIndex = (phraseIndex + 1) % phrases.length;
+            scheduleType(300);
+            return;
+          }
+          scheduleType(38);
+        }
+      }
+
+      type();
+    }
+
+    function initializeFadeAnimations() {
+      const faders = getRequiredElements('.fade-up');
+      const observer = createObserver((entries) => {
+        runWithErrorContext('Fade-in observer callback failed', () => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        });
+      }, { threshold: 0.12 });
+
+      faders.forEach(fader => observer.observe(fader));
+    }
+
+    function getSkillBarWidth(bar) {
+      const width = Number(bar.dataset.width);
+      if (!Number.isFinite(width) || width < 0 || width > 100) {
+        throw new RangeError(
+          `Skill bar width must be a number from 0 to 100; received "${bar.dataset.width}".`
+        );
+      }
+      return `${width}%`;
+    }
+
+    function initializeSkillBars() {
+      const bars = getRequiredElements('.skill-bar');
+      const widths = new Map(bars.map(bar => [bar, getSkillBarWidth(bar)]));
+      const observer = createObserver((entries) => {
+        runWithErrorContext('Skill bar observer callback failed', () => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) {
+              return;
+            }
+
+            const width = widths.get(entry.target);
+            if (width === undefined) {
+              throw new Error('Observed skill bar has no validated width.');
+            }
+
+            entry.target.style.width = width;
+            observer.unobserve(entry.target);
+          });
+        });
+      }, { threshold: 0.4 });
+
+      bars.forEach(bar => observer.observe(bar));
+    }
+
+    function initializePage() {
+      const initializers = [
+        ['typewriter', initializeTypewriter],
+        ['fade animations', initializeFadeAnimations],
+        ['skill bars', initializeSkillBars],
+      ];
+      const errors = [];
+
+      initializers.forEach(([name, initialize]) => {
+        try {
+          initialize();
+        } catch (error) {
+          errors.push(contextualizeError(`Failed to initialize ${name}`, error));
         }
       });
-    }, { threshold: 0.4 });
-    bars.forEach(b => barObserver.observe(b));
+
+      if (errors.length > 0) {
+        throw new AggregateError(errors, 'Portfolio initialization failed.');
+      }
+    }
+
+    initializePage();
   </script>
 
 </body>
