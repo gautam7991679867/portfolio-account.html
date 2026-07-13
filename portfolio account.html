@@ -610,24 +610,7 @@
       <span class="typewriter-static">Building with</span>
       <span id="typewriter"></span>
     </div>
-    <div class="hero-meta">
-      <div class="hero-meta-item">
-        <span class="hero-meta-dot"></span>
-        <a href="mailto:gautampradeep855@gmail.com">gautampradeep855@gmail.com</a>
-      </div>
-      <div class="hero-meta-item">
-        <span class="hero-meta-dot"></span>
-        <a href="tel:7991679867">+91 7991679867</a>
-      </div>
-      <div class="hero-meta-item">
-        <span class="hero-meta-dot"></span>
-        <a href="https://github.com" target="_blank">GitHub ↗</a>
-      </div>
-      <div class="hero-meta-item">
-        <span class="hero-meta-dot"></span>
-        <a href="https://linkedin.com" target="_blank">LinkedIn ↗</a>
-      </div>
-    </div>
+    <div class="hero-meta" data-mount="heroMeta"></div>
     <div class="hero-cta">
       <a href="#work" class="btn btn-primary">View Projects ↓</a>
       <a href="#contact" class="btn btn-ghost">Get in touch</a>
@@ -652,40 +635,7 @@
       </div>
       <div class="fade-up" style="transition-delay: 0.15s">
         <div class="section-label" style="margin-bottom: 1.5rem;">Technical skills</div>
-        <div class="skills-grid">
-          <div class="skill-item">
-            <div class="skill-name">Python</div>
-            <div class="skill-bar-bg"><div class="skill-bar" data-width="88"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-name">JavaScript</div>
-            <div class="skill-bar-bg"><div class="skill-bar" data-width="82"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-name">React.js</div>
-            <div class="skill-bar-bg"><div class="skill-bar" data-width="78"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-name">Node.js / Express</div>
-            <div class="skill-bar-bg"><div class="skill-bar" data-width="75"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-name">TensorFlow.js / AI</div>
-            <div class="skill-bar-bg"><div class="skill-bar" data-width="70"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-name">SQL / MongoDB</div>
-            <div class="skill-bar-bg"><div class="skill-bar" data-width="72"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-name">HTML5 / CSS3</div>
-            <div class="skill-bar-bg"><div class="skill-bar" data-width="90"></div></div>
-          </div>
-          <div class="skill-item">
-            <div class="skill-name">DSA (Python)</div>
-            <div class="skill-bar-bg"><div class="skill-bar" data-width="80"></div></div>
-          </div>
-        </div>
+        <div class="skills-grid" data-mount="skills"></div>
       </div>
     </div>
   </section>
@@ -695,113 +645,25 @@
     <div class="section-label">Projects</div>
     <h2 class="section-title fade-up">Things I've built.</h2>
     <p class="section-sub fade-up">Real projects — from AI gesture recognition to full-stack web apps.</p>
-    <div class="projects-grid fade-up">
-
-      <div class="project-card">
-        <div class="project-arrow">✦</div>
-        <div class="project-tag">AI / Computer Vision</div>
-        <h3 class="project-title">AI Hand Gesture Rock-Paper-Scissors</h3>
-        <p class="project-desc">Browser-based game using real-time hand gesture recognition via webcam — no backend required.</p>
-        <ul class="project-bullets">
-          <li>Integrated TensorFlow.js & Fingerpose for real-time hand landmark detection and gesture classification</li>
-          <li>Built user-vs-computer game logic with Webcam API and JavaScript event handling</li>
-          <li>Applied computer vision concepts: gesture detection, real-time inference, and event-driven interaction</li>
-        </ul>
-        <div class="project-stack">
-          <span class="tag">TensorFlow.js</span>
-          <span class="tag">Fingerpose</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">Webcam API</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-arrow">✦</div>
-        <div class="project-tag">Full-stack · MERN</div>
-        <h3 class="project-title">Tour & Travel Website</h3>
-        <p class="project-desc">A full-stack MERN application for exploring and booking travel destinations.</p>
-        <ul class="project-bullets">
-          <li>Built with MongoDB, Express.js, React.js, and Node.js across the full stack</li>
-          <li>Implemented user authentication with password hashing for security</li>
-          <li>Designed REST APIs and database models for users and travel destination data</li>
-        </ul>
-        <div class="project-stack">
-          <span class="tag">MongoDB</span>
-          <span class="tag">Express.js</span>
-          <span class="tag">React.js</span>
-          <span class="tag">Node.js</span>
-        </div>
-      </div>
-
-      <div class="project-card">
-        <div class="project-arrow">✦</div>
-        <div class="project-tag">Desktop App · SQL</div>
-        <h3 class="project-title">Library Management System</h3>
-        <p class="project-desc">Desktop software to manage library operations end-to-end — books, members, and fines.</p>
-        <ul class="project-bullets">
-          <li>Handles book inventory, member records, issue/return tracking, and fine calculation</li>
-          <li>SQL database for structured data management of books and members</li>
-          <li>Designed UI screens with JavaFX, HTML, and CSS for all management workflows</li>
-        </ul>
-        <div class="project-stack">
-          <span class="tag">SQL</span>
-          <span class="tag">JavaFX</span>
-          <span class="tag">HTML</span>
-          <span class="tag">CSS</span>
-        </div>
-      </div>
-
-    </div>
+    <div class="projects-grid fade-up" data-mount="projects"></div>
   </section>
 
   <!-- EDUCATION -->
   <section id="education">
     <div class="section-label">Education</div>
     <h2 class="section-title fade-up">Academic background.</h2>
-    <div class="edu-grid fade-up">
-      <div class="edu-card">
-        <div class="edu-year">2023 — 2027</div>
-        <div class="edu-degree">B.Tech in Computer Engineering</div>
-        <div class="edu-inst">Babasaheb Bhimrao Ambedkar University<br/><span style="color: var(--muted); font-size: 12px;">A Central University</span></div>
-      </div>
-      <div class="edu-card">
-        <div class="edu-year">2022</div>
-        <div class="edu-degree">Intermediate (12th)</div>
-        <div class="edu-inst">Board of Secondary Education</div>
-      </div>
-      <div class="edu-card">
-        <div class="edu-year">2020</div>
-        <div class="edu-degree">High School (10th)</div>
-        <div class="edu-inst">Board of Secondary Education</div>
-      </div>
-    </div>
+    <div class="edu-grid fade-up" data-mount="education"></div>
 
     <!-- Achievements -->
     <div style="margin-top: 4rem;">
       <div class="section-label">Achievements</div>
-      <div class="achievements-list fade-up">
-        <div class="achievement-item">
-          <div class="achievement-icon">🎓</div>
-          <div class="achievement-text"><strong>Qualified JEE Main 2023</strong> — National-level engineering entrance examination.</div>
-        </div>
-        <div class="achievement-item">
-          <div class="achievement-icon">🥋</div>
-          <div class="achievement-text"><strong>National-Level Karate Athlete</strong> — Competitive karate experience at the national level, demonstrating discipline and perseverance.</div>
-        </div>
-      </div>
+      <div class="achievements-list fade-up" data-mount="achievements"></div>
     </div>
 
     <!-- Interests -->
     <div style="margin-top: 4rem;">
       <div class="section-label">Interests</div>
-      <div class="interests-wrap fade-up">
-        <span class="interest-pill">Artificial Intelligence</span>
-        <span class="interest-pill">Machine Learning</span>
-        <span class="interest-pill">Computer Vision</span>
-        <span class="interest-pill">Web Development</span>
-        <span class="interest-pill">Problem Solving</span>
-        <span class="interest-pill">Data Structures</span>
-      </div>
+      <div class="interests-wrap fade-up" data-mount="interests"></div>
     </div>
   </section>
 
@@ -817,28 +679,7 @@
       </div>
       <div class="fade-up" style="transition-delay: 0.1s">
         <div class="section-label">Find me at</div>
-        <div class="contact-links">
-          <a class="contact-link" href="mailto:gautampradeep855@gmail.com">
-            <span class="contact-link-icon">EMAIL</span>
-            <span>gautampradeep855@gmail.com</span>
-            <span class="contact-link-arrow">↗</span>
-          </a>
-          <a class="contact-link" href="tel:7991679867">
-            <span class="contact-link-icon">PHONE</span>
-            <span>+91 7991679867</span>
-            <span class="contact-link-arrow">↗</span>
-          </a>
-          <a class="contact-link" href="https://github.com" target="_blank">
-            <span class="contact-link-icon">GH</span>
-            <span>GitHub</span>
-            <span class="contact-link-arrow">↗</span>
-          </a>
-          <a class="contact-link" href="https://linkedin.com" target="_blank">
-            <span class="contact-link-icon">LI</span>
-            <span>LinkedIn</span>
-            <span class="contact-link-arrow">↗</span>
-          </a>
-        </div>
+        <div class="contact-links" data-mount="contactLinks"></div>
       </div>
     </div>
   </section>
@@ -849,6 +690,166 @@
   </footer>
 
   <script>
+    // ---- Shared utilities ----------------------------------------------
+
+    // Render an array of items into the [data-mount] container whose value
+    // matches `name`, using a template function that returns an HTML string.
+    function mount(name, items, template) {
+      const container = document.querySelector('[data-mount="' + name + '"]');
+      if (container) container.innerHTML = items.map(template).join('');
+    }
+
+    // Run `onReveal` once for each element matching `selector` the first time
+    // it scrolls into view, then stop observing it.
+    function revealOnScroll(selector, threshold, onReveal) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            onReveal(e.target);
+            observer.unobserve(e.target);
+          }
+        });
+      }, { threshold });
+      document.querySelectorAll(selector).forEach(t => observer.observe(t));
+    }
+
+    const attr = (name, value) => value ? ` ${name}="${value}"` : '';
+
+    // ---- Content data ---------------------------------------------------
+
+    const heroMeta = [
+      { href: 'mailto:gautampradeep855@gmail.com', label: 'gautampradeep855@gmail.com' },
+      { href: 'tel:7991679867', label: '+91 7991679867' },
+      { href: 'https://github.com', label: 'GitHub ↗', target: '_blank' },
+      { href: 'https://linkedin.com', label: 'LinkedIn ↗', target: '_blank' },
+    ];
+
+    const skills = [
+      { name: 'Python', width: 88 },
+      { name: 'JavaScript', width: 82 },
+      { name: 'React.js', width: 78 },
+      { name: 'Node.js / Express', width: 75 },
+      { name: 'TensorFlow.js / AI', width: 70 },
+      { name: 'SQL / MongoDB', width: 72 },
+      { name: 'HTML5 / CSS3', width: 90 },
+      { name: 'DSA (Python)', width: 80 },
+    ];
+
+    const projects = [
+      {
+        tag: 'AI / Computer Vision',
+        title: 'AI Hand Gesture Rock-Paper-Scissors',
+        desc: 'Browser-based game using real-time hand gesture recognition via webcam — no backend required.',
+        bullets: [
+          'Integrated TensorFlow.js & Fingerpose for real-time hand landmark detection and gesture classification',
+          'Built user-vs-computer game logic with Webcam API and JavaScript event handling',
+          'Applied computer vision concepts: gesture detection, real-time inference, and event-driven interaction',
+        ],
+        stack: ['TensorFlow.js', 'Fingerpose', 'JavaScript', 'Webcam API'],
+      },
+      {
+        tag: 'Full-stack · MERN',
+        title: 'Tour & Travel Website',
+        desc: 'A full-stack MERN application for exploring and booking travel destinations.',
+        bullets: [
+          'Built with MongoDB, Express.js, React.js, and Node.js across the full stack',
+          'Implemented user authentication with password hashing for security',
+          'Designed REST APIs and database models for users and travel destination data',
+        ],
+        stack: ['MongoDB', 'Express.js', 'React.js', 'Node.js'],
+      },
+      {
+        tag: 'Desktop App · SQL',
+        title: 'Library Management System',
+        desc: 'Desktop software to manage library operations end-to-end — books, members, and fines.',
+        bullets: [
+          'Handles book inventory, member records, issue/return tracking, and fine calculation',
+          'SQL database for structured data management of books and members',
+          'Designed UI screens with JavaFX, HTML, and CSS for all management workflows',
+        ],
+        stack: ['SQL', 'JavaFX', 'HTML', 'CSS'],
+      },
+    ];
+
+    const education = [
+      {
+        year: '2023 — 2027',
+        degree: 'B.Tech in Computer Engineering',
+        inst: 'Babasaheb Bhimrao Ambedkar University<br/><span style="color: var(--muted); font-size: 12px;">A Central University</span>',
+      },
+      { year: '2022', degree: 'Intermediate (12th)', inst: 'Board of Secondary Education' },
+      { year: '2020', degree: 'High School (10th)', inst: 'Board of Secondary Education' },
+    ];
+
+    const achievements = [
+      { icon: '🎓', text: '<strong>Qualified JEE Main 2023</strong> — National-level engineering entrance examination.' },
+      { icon: '🥋', text: '<strong>National-Level Karate Athlete</strong> — Competitive karate experience at the national level, demonstrating discipline and perseverance.' },
+    ];
+
+    const interests = [
+      'Artificial Intelligence',
+      'Machine Learning',
+      'Computer Vision',
+      'Web Development',
+      'Problem Solving',
+      'Data Structures',
+    ];
+
+    const contactLinks = [
+      { href: 'mailto:gautampradeep855@gmail.com', icon: 'EMAIL', label: 'gautampradeep855@gmail.com' },
+      { href: 'tel:7991679867', icon: 'PHONE', label: '+91 7991679867' },
+      { href: 'https://github.com', icon: 'GH', label: 'GitHub', target: '_blank' },
+      { href: 'https://linkedin.com', icon: 'LI', label: 'LinkedIn', target: '_blank' },
+    ];
+
+    // ---- Render ---------------------------------------------------------
+
+    mount('heroMeta', heroMeta, m => `
+      <div class="hero-meta-item">
+        <span class="hero-meta-dot"></span>
+        <a href="${m.href}"${attr('target', m.target)}>${m.label}</a>
+      </div>`);
+
+    mount('skills', skills, s => `
+      <div class="skill-item">
+        <div class="skill-name">${s.name}</div>
+        <div class="skill-bar-bg"><div class="skill-bar" data-width="${s.width}"></div></div>
+      </div>`);
+
+    mount('projects', projects, p => `
+      <div class="project-card">
+        <div class="project-arrow">✦</div>
+        <div class="project-tag">${p.tag}</div>
+        <h3 class="project-title">${p.title}</h3>
+        <p class="project-desc">${p.desc}</p>
+        <ul class="project-bullets">${p.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
+        <div class="project-stack">${p.stack.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+      </div>`);
+
+    mount('education', education, e => `
+      <div class="edu-card">
+        <div class="edu-year">${e.year}</div>
+        <div class="edu-degree">${e.degree}</div>
+        <div class="edu-inst">${e.inst}</div>
+      </div>`);
+
+    mount('achievements', achievements, a => `
+      <div class="achievement-item">
+        <div class="achievement-icon">${a.icon}</div>
+        <div class="achievement-text">${a.text}</div>
+      </div>`);
+
+    mount('interests', interests, i => `<span class="interest-pill">${i}</span>`);
+
+    mount('contactLinks', contactLinks, c => `
+      <a class="contact-link" href="${c.href}"${attr('target', c.target)}>
+        <span class="contact-link-icon">${c.icon}</span>
+        <span>${c.label}</span>
+        <span class="contact-link-arrow">↗</span>
+      </a>`);
+
+    // ---- Behaviour ------------------------------------------------------
+
     const phrases = [
       'AI & Machine Learning.',
       'Computer Vision.',
@@ -882,24 +883,8 @@
     }
     type();
 
-    const faders = document.querySelectorAll('.fade-up');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
-      });
-    }, { threshold: 0.12 });
-    faders.forEach(f => observer.observe(f));
-
-    const bars = document.querySelectorAll('.skill-bar');
-    const barObserver = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) {
-          e.target.style.width = e.target.dataset.width + '%';
-          barObserver.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.4 });
-    bars.forEach(b => barObserver.observe(b));
+    revealOnScroll('.fade-up', 0.12, t => t.classList.add('visible'));
+    revealOnScroll('.skill-bar', 0.4, t => t.style.width = t.dataset.width + '%');
   </script>
 
 </body>
